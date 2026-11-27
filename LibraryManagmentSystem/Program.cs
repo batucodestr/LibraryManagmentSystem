@@ -18,6 +18,7 @@ builder.Services.AddScoped<IAuthorService, AuthorService>();
 builder.Services.AddScoped<IBookService, BookService>();
 builder.Services.AddScoped<ICategoryService, CategoryService>();
 builder.Services.AddScoped<IMemberService, MemberService>();
+builder.Services.AddScoped<ILoanService, LoanService>();
 
 var app = builder.Build();
 
@@ -28,6 +29,9 @@ if (app.Environment.IsDevelopment())
     app.MapOpenApi();
 
     app.UseSwaggerUI(options => options.SwaggerEndpoint("/openapi/v1.json", "Library API v1"));
+    using var scope = app.Services.CreateScope();
+    var db = scope.ServiceProvider.GetRequiredService<LibraryDBContext>();
+    await DbSeeder.SeedAsync(db);
 }
 
 app.UseHttpsRedirection();
