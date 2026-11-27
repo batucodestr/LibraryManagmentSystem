@@ -105,6 +105,11 @@ Controller'lar aşağıdaki temel CRUD rotalarını sunar:
 - `POST /api/Member`
 - `PUT /api/Member/{id}`
 - `DELETE /api/Member/{id}`
+- `GET /api/Loans` — tüm ödünç kayıtlarını listeler
+- `GET /api/Loans/member/{memberId}` — belirli bir üyenin ödünç kayıtlarını listeler
+- `GET /api/Loans/overdue` — iade tarihi geçmiş aktif ödünçleri listeler
+- `POST /api/Loans` — kitap ödünç verme işlemi gerçekleştirir
+- `POST /api/Loans/{id}/return` — ödünç alınan kitabı iade alır
 
 Kesin istek gövdeleri ve cevap modelleri için Swagger/OpenAPI tanımını kullanabilirsiniz.
 
